@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人名片</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        warm: {
+                            bg: '#fffbf5',
+                            card: '#fff8ef',
+                            primary: '#d97706',
+                            text: '#3d342a',
+                            light: '#8c7b6a'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 2px 12px rgba(180, 140, 90, 0.08);
+            }
+            .btn-hover {
+                transition: all 0.24s ease;
+            }
+            .btn-hover:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 16px rgba(217, 119, 6, 0.25);
+            }
+        }
+    </style>
+</head>
+<body class="bg-warm-bg text-warm-text min-h-screen font-sans px-5 py-10 md:py-16">
+    <div class="max-w-xl mx-auto">
+        <!-- Hero 头部名片区 -->
+        <section class="text-center mb-12">
+            <!-- 头像区域，替换src为你的头像地址 -->
+            <div class="mb-6">
+                <img 
+                    src="https://via.placeholder.com/160" 
+                    alt="个人头像" 
+                    class="w-36 h-36 rounded-full object-cover mx-auto border-4 border-white card-shadow"
+                >
+            </div>
+            <!-- 姓名、定位 -->
+            <h1 class="text-[clamp(1.8rem,5vw,2.4rem)] font-semibold mb-2">你的姓名</h1>
+            <p class="text-warm-light text-lg mb-8 max-w-md mx-auto">一句话个人定位，清晰说明你的核心价值</p>
+            <!-- 主行动按钮 -->
+            <a 
+                href="#contact" 
+                class="inline-block bg-warm-primary text-white px-8 py-3 rounded-full font-medium btn-hover"
+            >
+                主按钮文字（立即咨询/预约沟通）
+            </a>
+            <p class="text-sm text-warm-light mt-4">面向：目标受众人群描述</p>
+        </section>
+
+        <!-- 可信证明板块 2条 -->
+        <section class="mb-12">
+            <h2 class="text-base uppercase tracking-widest text-warm-light mb-5 text-center">可信背书</h2>
+            <div class="grid grid-cols-1 gap-4">
+                <div class="bg-warm-card rounded-xl p-5 card-shadow flex items-center gap-4">
+                    <i class="fa fa-check-circle text-warm-primary text-xl"></i>
+                    <span>可信证明1（从业X年/权威证书/知名合作客户）</span>
+                </div>
+                <div class="bg-warm-card rounded-xl p-5 card-shadow flex items-center gap-4">
+                    <i class="fa fa-trophy text-warm-primary text-xl"></i>
+                    <span>可信证明2（服务上百客户/行业认证/媒体报道）</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3个服务标签 -->
+        <section class="mb-12">
+            <h2 class="text-base uppercase tracking-widest text-warm-light mb-5 text-center">核心服务</h2>
+            <div class="grid grid-cols-3 gap-3 md:gap-4">
+                <div class="bg-warm-card rounded-lg py-4 px-2 text-center card-shadow">服务标签1</div>
+                <div class="bg-warm-card rounded-lg py-4 px-2 text-center card-shadow">服务标签2</div>
+                <div class="bg-warm-card rounded-lg py-4 px-2 text-center card-shadow">服务标签3</div>
+            </div>
+        </section>
+
+        <!-- 联系方式板块 -->
+        <section id="contact" class="mb-14">
+            <h2 class="text-base uppercase tracking-widest text-warm-light mb-5 text-center">联系方式</h2>
+            <div class="bg-warm-card rounded-xl p-6 card-shadow space-y-4">
+                <a href="tel:13800000000" class="flex items-center gap-3 hover:text-warm-primary transition-colors">
+                    <i class="fa fa-phone w-5 text-warm-primary"></i>
+                    <span>电话：138-0000-0000</span>
+                </a>
+                <a href="mailto:your@email.com" class="flex items-center gap-3 hover:text-warm-primary transition-colors">
+                    <i class="fa fa-envelope w-5 text-warm-primary"></i>
+                    <span>邮箱：your@email.com</span>
+                </a>
+                <a href="https://weixin.qq.com/" target="_blank" class="flex items-center gap-3 hover:text-warm-primary transition-colors">
+                    <i class="fa fa-wechat w-5 text-warm-primary"></i>
+                    <span>微信：WechatID</span>
+                </a>
+                <a href="https://你的主页网址.com" target="_blank" class="flex items-center gap-3 hover:text-warm-primary transition-colors">
+                    <i class="fa fa-link w-5 text-warm-primary"></i>
+                    <span>个人主页：xxx.com</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="text-center text-sm text-warm-light pt-6 border-t border-amber-100">
+            <p>© 2026 你的姓名 · 极简个人名片</p>
+        </footer>
+    </div>
+</body>
+</html>
